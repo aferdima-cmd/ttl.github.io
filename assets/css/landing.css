@@ -257,7 +257,6 @@ section.block:has(+ .free-section){padding-bottom:clamp(36px,5vw,70px)}
 .stat b{display:block;font:900 clamp(38px,5.2vw,76px)/1 var(--f-display);letter-spacing:-.05em;color:var(--c-brown);font-variant-numeric:tabular-nums}
 .stat span{display:block;margin-top:var(--s3);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-text-mid);font-weight:700}
 .wh{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
-.wh-facts{margin:var(--s6) 0 var(--s5);text-align:center;font:800 clamp(16px,1.8vw,22px)/1.4 var(--f-display);letter-spacing:-.01em;color:var(--c-brown)}
 .wh-cta{margin-top:var(--s6);text-align:center}
 .wh-cta .t-lead{margin-bottom:var(--s5)}
 .whc{position:relative;padding:var(--s6);border-radius:var(--r-lg);background:var(--c-card);border:1px solid var(--c-line);box-shadow:var(--sh-1);overflow:hidden;transition:border-color var(--d-base),transform var(--d-base) var(--ease-out),box-shadow var(--d-base)}
