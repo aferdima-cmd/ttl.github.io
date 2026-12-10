@@ -235,7 +235,7 @@ section.block:has(+ .free-section){padding-bottom:clamp(36px,5vw,70px)}
 
 /* услуги (сетка 4 в ряд, карточки с фото) */
 .srv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4)}
-.srv{--rx:0deg;--ry:0deg;--px:50%;--py:0%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:1/1;padding:var(--s6);border-radius:var(--r-lg);overflow:hidden;isolation:isolate;background:var(--c-card);border:1px solid var(--c-line);
+.srv{--rx:0deg;--ry:0deg;--px:50%;--py:0%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:1/1;padding:15px;border-radius:var(--r-lg);overflow:hidden;isolation:isolate;background:var(--c-card);border:1px solid var(--c-line);
   transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease-out),box-shadow .5s,border-color .5s}
 .srv:hover{box-shadow:var(--sh-2);border-color:rgba(130,83,58,.4)}
 .srv::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--px) var(--py),rgba(255,122,26,.16),transparent 55%),linear-gradient(180deg,#FFFFFF,rgba(230,228,227,.6))}
