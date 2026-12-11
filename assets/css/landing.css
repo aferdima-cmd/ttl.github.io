@@ -262,7 +262,7 @@ section.block:has(+ .free-section){padding-bottom:clamp(36px,5vw,70px)}
 .pillar h4{font:800 15.5px/1.35 var(--f-body);margin:var(--s4) 0 var(--s2);color:var(--c-text)}
 .pillar__note{margin-top:var(--s4);padding:var(--s3) var(--s4);border-left:2px solid var(--c-accent);background:rgba(255,122,26,.07);border-radius:var(--r-sm);font-size:14px;line-height:1.5;color:var(--c-text-mid)}
 .pillar__note b{color:var(--c-brown)}
-.acc{max-width:1000px;margin:var(--s6) auto 0;display:grid;gap:var(--s3)}
+.acc{margin:var(--s6) 0 0;display:grid;gap:var(--s3)}
 .acc__item{border:1px solid var(--c-line);border-radius:var(--r-md);background:var(--c-card);overflow:hidden}
 .acc__item[open]{box-shadow:var(--sh-1)}
 .acc__item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s4) var(--s5);font:800 clamp(17px,1.8vw,22px)/1.25 var(--f-display);letter-spacing:-.02em;text-transform:uppercase}
