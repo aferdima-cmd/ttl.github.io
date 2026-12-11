@@ -1,5 +1,5 @@
 /* ============================================================
-   Тюмень Транс Логистик — сквозные блоки (хэдер, футер, модалка)
+   ТюменьТрансЛогистик — сквозные блоки (хэдер, футер, модалка)
    Подключение на странице:
      <script src=".../assets/js/layout.js" defer></script>
    Разметка ниже — единственный источник правок: изменения
@@ -78,9 +78,9 @@
     '<header class="header" id="header">' +
       '<div class="header__top">' +
         '<div class="wrap header__top-row">' +
-          '<a class="brand" href="' + BASE + '" aria-label="Тюмень Транс Логистик — на главную">' +
-            '<img class="brand__logo" src="' + url('img/123-1-1.png') + '" alt="Логотип Тюмень Транс Логистик" width="219" height="215">' +
-            '<span class="brand__name">Тюмень Транс Логистик</span>' +
+          '<a class="brand" href="' + BASE + '" aria-label="ТюменьТрансЛогистик — на главную">' +
+            '<img class="brand__logo" src="' + url('img/123-1-1.png') + '" alt="Логотип ТюменьТрансЛогистик" width="219" height="215">' +
+            '<span class="brand__name">ТюменьТрансЛогистик</span>' +
           '</a>' +
           '<p class="header__slogan">Единственный логистический<br>оператор в Тюмени</p>' +
           CONTACTS +
@@ -99,9 +99,9 @@
     '<footer class="footer" id="footer">' +
       '<div class="wrap">' +
         '<div class="footer__grid">' +
-          '<a class="brand" href="' + BASE + '" aria-label="Тюмень Транс Логистик — на главную">' +
+          '<a class="brand" href="' + BASE + '" aria-label="ТюменьТрансЛогистик — на главную">' +
             '<img class="brand__logo" src="' + url('img/123-1-1.png') + '" alt="" width="219" height="215">' +
-            '<span class="brand__name">Тюмень Транс Логистик</span>' +
+            '<span class="brand__name">ТюменьТрансЛогистик</span>' +
           '</a>' +
           '<p class="footer__slogan">Единственный логистический<br>оператор в Тюмени</p>' +
           CONTACTS +
@@ -112,7 +112,7 @@
       '</div>' +
       '<div class="wrap">' +
         '<div class="footer__bottom">' +
-          '<span>© <span id="footer-year">2026</span> Тюмень Транс Логистик</span>' +
+          '<span>© <span id="footer-year">2026</span> ТюменьТрансЛогистик</span>' +
           '<div class="footer__legal">' +
             '<a href="' + url('politika-konfidencialnosti/') + '">Политика конфиденциальности</a>' +
             '<a href="' + url('soglashenie-o-personalnyh-dannyh/') + '">Соглашение о персональных данных</a>' +
