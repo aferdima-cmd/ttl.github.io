@@ -259,6 +259,23 @@ section.block:has(+ .free-section){padding-bottom:clamp(36px,5vw,70px)}
 .wh{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
 .wh-cta{margin-top:var(--s6);text-align:center}
 .wh-cta .t-lead{margin-bottom:var(--s5)}
+.vs-title{font:800 clamp(21px,2.1vw,28px)/1.2 var(--f-display);letter-spacing:-.02em;text-transform:uppercase;text-align:center;margin:var(--s8) 0 var(--s5)}
+.vs{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--c-line);border-radius:var(--r-lg);overflow:hidden;background:var(--c-card)}
+.vs th,.vs td{padding:var(--s4) var(--s5);text-align:left;vertical-align:middle;border-top:1px solid var(--c-line)}
+.vs thead th{border-top:0;font:800 13px/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--c-text-mid);background:var(--c-bg-2)}
+.vs thead .vs__ttl{background:var(--c-brown);color:#F2F1F0}
+.vs__param{font:700 16px/1.35 var(--f-body);width:30%}
+.vs__own{color:var(--c-text-mid);font-size:15px}
+.vs td.vs__ttl{font-weight:700;font-size:15px;color:var(--c-brown);background:rgba(255,122,26,.08)}
+.vs tbody tr:first-child td{border-top:0}
+@media (max-width:760px){
+  .vs thead{display:none}
+  .vs tbody,.vs tr,.vs td{display:block;width:100%}
+  .vs tr{border-top:1px solid var(--c-line);padding:var(--s3) 0}
+  .vs tbody tr:first-child{border-top:0}
+  .vs td{border-top:0;padding:var(--s2) var(--s4);width:auto}
+  .vs td::before{content:attr(data-label);display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c-text-mid);margin-bottom:2px}
+}
 .whc{position:relative;padding:var(--s6);border-radius:var(--r-lg);background:var(--c-card);border:1px solid var(--c-line);box-shadow:var(--sh-1);overflow:hidden;transition:border-color var(--d-base),transform var(--d-base) var(--ease-out),box-shadow var(--d-base)}
 .whc:hover{border-color:rgba(255,122,26,.55);transform:translateY(-6px);box-shadow:var(--sh-2)}
 .whc h3{font-size:clamp(21px,2.1vw,28px);text-transform:uppercase;margin-bottom:var(--s5)}
