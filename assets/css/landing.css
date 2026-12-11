@@ -259,6 +259,12 @@ section.block:has(+ .free-section){padding-bottom:clamp(36px,5vw,70px)}
 .wh{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
 .wh-cta{margin-top:var(--s6);text-align:center}
 .wh-cta .t-lead{margin-bottom:var(--s5)}
+.pillar h4{font:800 15.5px/1.35 var(--f-body);margin:var(--s4) 0 var(--s2);color:var(--c-text)}
+.pillar__note{margin-top:var(--s4);padding:var(--s3) var(--s4);border-left:2px solid var(--c-accent);background:rgba(255,122,26,.07);border-radius:var(--r-sm);font-size:14px;line-height:1.5;color:var(--c-text-mid)}
+.pillar__note b{color:var(--c-brown)}
+.about-cta{grid-column:1/-1;margin-top:var(--s8);text-align:center}
+.about-cta h3{font:800 clamp(21px,2.1vw,28px)/1.2 var(--f-display);letter-spacing:-.02em;text-transform:uppercase;margin-bottom:var(--s4)}
+.about-cta .t-lead{margin-bottom:var(--s5)}
 .vs-title{font:800 clamp(21px,2.1vw,28px)/1.2 var(--f-display);letter-spacing:-.02em;text-transform:uppercase;text-align:center;margin:var(--s8) 0 var(--s5)}
 .vs{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--c-line);border-radius:var(--r-lg);overflow:hidden;background:var(--c-card)}
 .vs th,.vs td{padding:var(--s4) var(--s5);text-align:left;vertical-align:middle;border-top:1px solid var(--c-line)}
