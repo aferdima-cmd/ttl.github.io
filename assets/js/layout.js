@@ -44,6 +44,7 @@
   var NAV =
     '<nav class="nav" id="nav" aria-label="Основная навигация">' +
       '<ul class="nav__list">' +
+        '<li><a class="nav__link" href="' + url('b2b-hranenie/') + '">Ответственное хранение</a></li>' +
         '<li class="nav__item--has-sub">' +
           '<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-1">Виды хранения ' + ICONS.chev + '</button>' +
           '<ul class="nav__sub" id="nav-sub-1">' +

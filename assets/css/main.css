@@ -91,13 +91,13 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .hcontact .ico{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,122,26,.13);color:var(--c-brown);font-size:11px;flex:none}
 
 /* нижняя строка: меню + заявка */
-.header__bar-row{display:flex;align-items:center;gap:var(--s6);min-height:64px}
+.header__bar-row{display:flex;align-items:center;gap:var(--s5);min-height:64px}
 .nav{margin-right:auto}
 .nav__list{display:flex;align-items:center;gap:var(--s1)}
 .nav__list>li{position:relative}
-.nav__link,.nav__toggle{display:inline-flex;align-items:center;gap:6px;padding:10px 10px;background:none;border:0;cursor:pointer;white-space:nowrap;
-  font:800 12px/1 var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--c-text-mid);position:relative;transition:color var(--d-fast)}
-.nav__link::after,.nav__toggle::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:1px;background:var(--c-brown);transform:scaleX(0);transform-origin:right;transition:transform var(--d-base) var(--ease-out)}
+.nav__link,.nav__toggle{display:inline-flex;align-items:center;gap:6px;padding:10px 7px;background:none;border:0;cursor:pointer;white-space:nowrap;
+  font:800 12px/1 var(--f-body);letter-spacing:.03em;text-transform:uppercase;color:var(--c-text-mid);position:relative;transition:color var(--d-fast)}
+.nav__link::after,.nav__toggle::after{content:"";position:absolute;left:7px;right:7px;bottom:4px;height:1px;background:var(--c-brown);transform:scaleX(0);transform-origin:right;transition:transform var(--d-base) var(--ease-out)}
 .nav__link:hover,.nav__toggle:hover,.nav__link.is-active{color:var(--c-text)}
 .nav__link:hover::after,.nav__link.is-active::after,.nav__toggle:hover::after{transform:scaleX(1);transform-origin:left}
 .nav__toggle .chev{width:10px;height:10px;transition:transform var(--d-base) var(--ease-out)}
