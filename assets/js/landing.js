@@ -210,9 +210,10 @@
   (function () {
     var calc = document.getElementById('calc');
     if (!calc) return;
-    var qty = calc.querySelector('[data-calc-qty]');
-    var qtyOut = calc.querySelector('[data-calc-qty-out]');
-    var qtyLabel = calc.querySelector('[data-calc-qty-label]');
+    var pallets = calc.querySelector('[data-calc-pallets]');
+    var palletsOut = calc.querySelector('[data-calc-pallets-out]');
+    var m3 = calc.querySelector('[data-calc-m3]');
+    var m3Out = calc.querySelector('[data-calc-m3-out]');
     var days = calc.querySelector('[data-calc-days]');
     var daysOut = calc.querySelector('[data-calc-days-out]');
     var unit = calc.querySelector('[data-calc-unit]');
@@ -224,26 +225,32 @@
     var RATE = 35;
 
     function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
-    function unitWord(u) { return u === 'pallet' ? 'паллет' : 'м³'; }
+    function num(n) { return String(n).replace('.', ','); }
 
     function calculate() {
-      var v = parseFloat(qty.value);
+      var p = parseFloat(pallets.value);
+      var v = parseFloat(m3.value);
       var d = parseInt(days.value, 10);
       var u = unit.value;
+      var storageQty = u === 'pallet' ? p : v;
       var extrasSum = 0;
       extras.forEach(function (e) {
-        if (e.checked) extrasSum += parseFloat(e.getAttribute('data-extra')) * v;
+        if (e.checked) {
+          var basis = e.getAttribute('data-basis');
+          var q = basis === 'pallet' ? p : v;
+          extrasSum += parseFloat(e.getAttribute('data-extra')) * q;
+        }
       });
-      var storage = RATE * v * d;
+      var storage = RATE * storageQty * d;
       var total = storage + extrasSum;
-      qtyOut.textContent = String(v).replace('.', ',') + ' ' + unitWord(u);
-      if (qtyLabel) qtyLabel.textContent = u === 'pallet' ? 'Количество, паллет' : 'Объём груза, м³';
+      palletsOut.textContent = num(p) + ' шт';
+      m3Out.textContent = num(v) + ' м³';
       daysOut.textContent = d + ' дн';
       if (outStorage) outStorage.textContent = fmt(storage) + ' ₽';
       if (outExtras) outExtras.textContent = fmt(extrasSum) + ' ₽';
       if (outTotal) outTotal.textContent = fmt(total) + ' ₽';
       if (outNote) {
-        outNote.textContent = RATE + ' ₽/сутки × ' + String(v).replace('.', ',') + ' ' + unitWord(u) + ' × ' + d + ' дн' + (extrasSum > 0 ? ' + доп. услуги' : '');
+        outNote.textContent = RATE + ' ₽/сутки × ' + num(storageQty) + (u === 'pallet' ? ' паллет' : ' м³') + ' × ' + d + ' дн' + (extrasSum > 0 ? ' + доп. услуги' : '');
       }
     }
 

@@ -147,17 +147,17 @@
             <div class="calc__static">Тёплый склад, +18 °C</div>
           </div>
           <div class="calc__row">
-            <label class="calc__label" for="calc-unit">Единица измерения</label>
-            <select class="calc__select" id="calc-unit" data-calc-unit>
-              <option value="pallet">Паллета — 35 ₽/сутки</option>
-              <option value="m3">Кубометр (м³) — 35 ₽/сутки</option>
-            </select>
+            <label class="calc__label" for="calc-pallets">Количество паллет, шт</label>
+            <div class="calc__range">
+              <input type="range" id="calc-pallets" data-calc-pallets min="0" max="100" step="1" value="5">
+              <output class="calc__val" data-calc-pallets-out>5 шт</output>
+            </div>
           </div>
           <div class="calc__row">
-            <label class="calc__label" for="calc-qty" data-calc-qty-label>Количество, паллет</label>
+            <label class="calc__label" for="calc-m3">Объём, м³</label>
             <div class="calc__range">
-              <input type="range" id="calc-qty" data-calc-qty min="1" max="50" step="1" value="5">
-              <output class="calc__val" data-calc-qty-out>5 паллет</output>
+              <input type="range" id="calc-m3" data-calc-m3 min="0" max="100" step="1" value="10">
+              <output class="calc__val" data-calc-m3-out>10 м³</output>
             </div>
           </div>
           <div class="calc__row">
@@ -168,12 +168,19 @@
             </div>
           </div>
           <div class="calc__row">
+            <span class="calc__label">Расчёт хранения по</span>
+            <select class="calc__select" id="calc-unit" data-calc-unit>
+              <option value="pallet">Паллетам — 35 ₽/сутки</option>
+              <option value="m3">Кубическим метрам (м³) — 35 ₽/сутки</option>
+            </select>
+          </div>
+          <div class="calc__row">
             <span class="calc__label">Дополнительные услуги</span>
             <div class="calc__checks">
-              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250"> Выгрузка — 250 ₽/место</label>
-              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250"> Погрузка — 250 ₽/место</label>
-              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250"> Приёмка — 250 ₽/м³</label>
-              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250"> Комплектация — 250 ₽/м³</label>
+              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250" data-basis="pallet"> Выгрузка — 250 ₽/место</label>
+              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250" data-basis="pallet"> Погрузка — 250 ₽/место</label>
+              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250" data-basis="m3"> Приёмка — 250 ₽/м³</label>
+              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250" data-basis="m3"> Комплектация — 250 ₽/м³</label>
             </div>
           </div>
         </form>
