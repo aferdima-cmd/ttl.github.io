@@ -48,12 +48,10 @@
         '<li class="nav__item--has-sub">' +
           '<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-1">Виды хранения ' + ICONS.chev + '</button>' +
           '<ul class="nav__sub" id="nav-sub-1">' +
-            '<li><a href="' + url('hranenie-na-teplom-sklade/') + '">Хранение на теплом складе</a></li>' +
-            '<li><a href="' + url('hranenie-opasnyh-gruzov/') + '">Хранение опасных грузов</a></li>' +
-            '<li><a href="' + url('hranenie-na-otkrytyh-skladah/') + '">Хранение на открытых складах</a></li>' +
-            '<li><a href="' + url('hranenie-gruza-na-otkrytoj-ploshhadke/') + '">Хранение на открытой площадке</a></li>' +
-            '<li><a href="' + url('otvetstvennoe-hranenie-gruza-na-svh/') + '">Хранение груза на СВХ</a></li>' +
-            '<li><a href="' + url('otvetstvennoe-hranenie-v-morozilnoj-kamere/') + '">Хранение в морозильной камере</a></li>' +
+            '<li><a href="' + url('kross-dokking-i-kratkosrochnoe-hranenie/') + '">Кросс-докинг и краткосрочное хранение</a></li>' +
+            '<li><a href="' + url('palletnoe-stellazhnoe-hranenie/') + '">Паллетное и стеллажное хранение</a></li>' +
+            '<li><a href="' + url('yacheistoe-hranenie-shtuchnyh-gruzov/') + '">Ячеистое хранение штучных грузов</a></li>' +
+            '<li><a href="' + url('napolnoe-hranenie-negabaritnyh-gruzov/') + '">Напольное хранение негабаритных грузов</a></li>' +
           '</ul>' +
         '</li>' +
         '<li class="nav__item--has-sub">' +
