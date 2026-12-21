@@ -210,11 +210,14 @@
   (function () {
     var calc = document.getElementById('calc');
     if (!calc) return;
-    var pallets = calc.querySelector('[data-calc-pallets]');
-    var palletsOut = calc.querySelector('[data-calc-pallets-out]');
-    var m3 = calc.querySelector('[data-calc-m3]');
-    var m3Out = calc.querySelector('[data-calc-m3-out]');
+    /* поддержка и новой (паллеты + м3), и старой (одно поле qty) разметки —
+       на случай рассинхрона кеша HTML/JS */
+    var pallets = calc.querySelector('[data-calc-pallets]') || calc.querySelector('[data-calc-qty]');
+    var m3 = calc.querySelector('[data-calc-m3]') || pallets;
     var days = calc.querySelector('[data-calc-days]');
+    if (!pallets || !days) return;
+    var palletsOut = calc.querySelector('[data-calc-pallets-out]') || calc.querySelector('[data-calc-qty-out]');
+    var m3Out = calc.querySelector('[data-calc-m3-out]') || palletsOut;
     var daysOut = calc.querySelector('[data-calc-days-out]');
     var unit = calc.querySelector('[data-calc-unit]');
     var extras = $$('[data-calc-extra]', calc);
@@ -231,7 +234,7 @@
       var p = parseFloat(pallets.value);
       var v = parseFloat(m3.value);
       var d = parseInt(days.value, 10);
-      var u = unit.value;
+      var u = unit ? unit.value : 'pallet';
       var storageQty = u === 'pallet' ? p : v;
       var extrasSum = 0;
       extras.forEach(function (e) {
@@ -243,9 +246,9 @@
       });
       var storage = RATE * storageQty * d;
       var total = storage + extrasSum;
-      palletsOut.textContent = num(p) + ' шт';
-      m3Out.textContent = num(v) + ' м³';
-      daysOut.textContent = d + ' дн';
+      if (palletsOut) palletsOut.textContent = num(p) + (u === 'pallet' && m3 === pallets ? ' м³' : ' шт');
+      if (m3Out) m3Out.textContent = num(v) + ' м³';
+      if (daysOut) daysOut.textContent = d + ' дн';
       if (outStorage) outStorage.textContent = fmt(storage) + ' ₽';
       if (outExtras) outExtras.textContent = fmt(extrasSum) + ' ₽';
       if (outTotal) outTotal.textContent = fmt(total) + ' ₽';
