@@ -150,8 +150,19 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- скролл: компактный хэдер ---------- */
+  /* гистерезис: не переключаем на одном и том же пороге, иначе из-за
+     изменения высоты хэдера браузер корректирует scrollY и класс
+     начинает дёргаться туда-обратно */
+  var scrolled = false;
   function onScroll() {
-    header.classList.toggle('is-scrolled', scrollY > 40);
+    var y = scrollY;
+    if (!scrolled && y > 40) {
+      scrolled = true;
+      header.classList.add('is-scrolled');
+    } else if (scrolled && y < 8) {
+      scrolled = false;
+      header.classList.remove('is-scrolled');
+    }
   }
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
