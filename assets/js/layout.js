@@ -60,12 +60,9 @@
           '<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-2">Что можно хранить на складе ' + ICONS.chev + '</button>' +
           '<ul class="nav__sub" id="nav-sub-2">' +
             '<li><a href="' + url('hranenie-veshhej/') + '">Хранение вещей</a></li>' +
-            '<li><a href="' + url('otvetstvennoe-hranenie-tehniki/') + '">Ответственное хранение техники</a></li>' +
             '<li><a href="' + url('otvetstvennoe-hranenie-produktov/') + '">Ответственное хранение продуктов</a></li>' +
-            '<li><a href="' + url('otvetstvennoe-hranenie-mebeli/') + '">Ответственное хранение мебели</a></li>' +
             '<li><a href="' + url('otvetstvennoe-hranenie-agrohimikatov/') + '">Хранение агрохимикатов</a></li>' +
             '<li><a href="' + url('otvetstvennoe-hranenie-oborudovaniya/') + '">Хранение оборудования</a></li>' +
-            '<li><a href="' + url('professionalnoe-hranenie-negabaritnogo-gruza-na-sklade/') + '">Хранение негабаритного груза</a></li>' +
           '</ul>' +
         '</li>' +
         '<li><a class="nav__link" href="' + url('stoimost-otvethranenija/') + '">Стоимость ответхранения</a></li>' +
