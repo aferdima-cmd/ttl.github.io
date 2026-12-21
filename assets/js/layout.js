@@ -63,10 +63,9 @@
             '<li><a href="' + url('otvetstvennoe-hranenie-tehniki/') + '">Ответственное хранение техники</a></li>' +
             '<li><a href="' + url('otvetstvennoe-hranenie-produktov/') + '">Ответственное хранение продуктов</a></li>' +
             '<li><a href="' + url('otvetstvennoe-hranenie-mebeli/') + '">Ответственное хранение мебели</a></li>' +
-            '<li><a href="' + url('otvetstvennoe-hranenie-metalla/') + '">Ответственное хранение металла</a></li>' +
-            '<li><a href="' + url('skladskoe-hranenie-sypuchih-gruzov/') + '">Хранение сыпучих грузов</a></li>' +
+            '<li><a href="' + url('otvetstvennoe-hranenie-agrohimikatov/') + '">Хранение агрохимикатов</a></li>' +
+            '<li><a href="' + url('otvetstvennoe-hranenie-oborudovaniya/') + '">Хранение оборудования</a></li>' +
             '<li><a href="' + url('professionalnoe-hranenie-negabaritnogo-gruza-na-sklade/') + '">Хранение негабаритного груза</a></li>' +
-            '<li><a href="' + url('professionalnye-uslugi-hranenija-sbornyh-gruzov/') + '">Хранение сборных грузов</a></li>' +
           '</ul>' +
         '</li>' +
         '<li><a class="nav__link" href="' + url('stoimost-otvethranenija/') + '">Стоимость ответхранения</a></li>' +
