@@ -221,10 +221,12 @@
     var daysOut = calc.querySelector('[data-calc-days-out]');
     var unit = calc.querySelector('[data-calc-unit]');
     var extras = $$('[data-calc-extra]', calc);
-    var outStorage = calc.querySelector('[data-calc-storage]');
-    var outExtras = calc.querySelector('[data-calc-extras]');
-    var outTotal = calc.querySelector('[data-calc-total]');
-    var outNote = calc.querySelector('[data-calc-note]');
+    /* блок результата лежит рядом с формой, а не внутри неё */
+    var wrap = calc.closest('.calc-wrap') || document;
+    var outStorage = wrap.querySelector('[data-calc-storage]');
+    var outExtras = wrap.querySelector('[data-calc-extras]');
+    var outTotal = wrap.querySelector('[data-calc-total]');
+    var outNote = wrap.querySelector('[data-calc-note]');
     var RATE = 35;
 
     function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
