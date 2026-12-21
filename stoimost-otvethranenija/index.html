@@ -26,6 +26,9 @@
   .section-head{margin-bottom:36px}
   .t-h3{font:800 clamp(21px,2.4vw,32px)/1.1 var(--f-display);letter-spacing:-.02em;text-transform:uppercase;margin-bottom:var(--s6)}
   .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+  .price-grid--3{grid-template-columns:repeat(3,1fr)}
+  .tar-notes{margin-top:var(--s5);padding:var(--s5) clamp(22px,3vw,40px);border-radius:var(--r-md);background:var(--c-bg-2);border:1px solid var(--c-line);font-size:13px;line-height:1.65;color:var(--c-text-mid);display:grid;gap:var(--s2)}
+  .tar-notes b{color:var(--c-brown)}
   .price-card{position:relative;padding:clamp(24px,3vw,40px);border-radius:var(--r-lg);background:var(--c-card);border:1px solid var(--c-line);box-shadow:var(--sh-1);overflow:hidden;transition:transform var(--d-base) var(--ease-out),box-shadow var(--d-base),border-color var(--d-base)}
   .price-card:hover{transform:translateY(-6px);box-shadow:var(--sh-2);border-color:rgba(255,122,26,.55)}
   .price-card h3{font-size:clamp(16px,1.5vw,19px);text-transform:uppercase;letter-spacing:-.01em;color:var(--c-text-mid);margin-bottom:var(--s5)}
@@ -43,6 +46,7 @@
     background:radial-gradient(800px 420px at 100% 0%,rgba(255,122,26,.42),transparent 62%),linear-gradient(160deg,#33200F,#160D07);color:#F2F1F0}
   .price-cta h2{font-size:clamp(23px,2.8vw,38px);text-transform:uppercase;color:#F2F1F0;max-width:640px}
   .price-cta .t-accent{color:#FFB778}
+  @media(max-width:1100px){.price-grid--3{grid-template-columns:1fr 1fr}}
   @media(max-width:900px){.price-grid{grid-template-columns:1fr}}
   @media(max-width:620px){.tar{flex-direction:column;align-items:flex-start;gap:var(--s2)}.tar__val{white-space:normal}}
 </style>
@@ -71,16 +75,21 @@
         <span class="eyebrow">01 — Хранение</span>
         <h2 class="t-h3">Хранение груза (сутки)</h2>
       </div>
-      <div class="price-grid">
+      <div class="price-grid price-grid--3">
         <article class="price-card" data-reveal style="--i:0">
           <span class="tag">теплый склад</span>
           <h3>Хранение груза (теплый склад)</h3>
-          <div class="price">от 35 руб.<small>м3</small></div>
+          <div class="price">35 ₽<small>м³/сутки</small></div>
         </article>
         <article class="price-card" data-reveal style="--i:1">
           <span class="tag">теплый склад</span>
           <h3>Хранение груза (теплый склад)</h3>
-          <div class="price">от 35 руб.<small>паллето/место</small></div>
+          <div class="price">35 ₽<small>паллето/место/сутки*</small></div>
+        </article>
+        <article class="price-card" data-reveal style="--i:2">
+          <span class="tag">теплый склад</span>
+          <h3>Хранение груза (теплый склад)</h3>
+          <div class="price">50 ₽<small>паллето/место/сутки**</small></div>
         </article>
       </div>
     </div>
@@ -146,22 +155,68 @@
   </section>
 
   <!-- ==================== ПОГРУЗОЧНО-РАЗГРУЗОЧНЫЕ ОПЕРАЦИИ ==================== -->
-  <section class="block" id="handling">
+  <section class="block block--alt" id="handling">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <span class="eyebrow">02 — Операции</span>
         <h2 class="t-h3">Погрузочно-разгрузочные операции</h2>
       </div>
       <div class="tar-list" data-reveal>
-        <div class="tar"><span class="tar__name">Приём груза механизированный (монопаллеты)</span><span class="tar__val">от 180 руб. паллет</span></div>
-        <div class="tar"><span class="tar__name">Приём груза ручной (смешанные паллеты, навал)</span><span class="tar__val">от 50 руб. Короб до 30 кг</span></div>
-        <div class="tar"><span class="tar__name">Приём груза ручной (смешанные паллеты, навал)</span><span class="tar__val">от 75 руб. Короб от 30 кг</span></div>
-        <div class="tar"><span class="tar__name">Приём груза ручной (смешанные паллеты, навал)</span><span class="tar__val">от 150 руб. Короб от 50 кг</span></div>
-        <div class="tar"><span class="tar__name">Выписка складских документов</span><span class="tar__val tar__val--free">бесплатно</span></div>
-        <div class="tar"><span class="tar__name">Контрольный обмер товара</span><span class="tar__val tar__val--free">бесплатно</span></div>
-        <div class="tar"><span class="tar__name">Контрольное взвешивание товара</span><span class="tar__val tar__val--free">бесплатно</span></div>
-        <div class="tar"><span class="tar__name">Отслеживание партийности и срока годности</span><span class="tar__val tar__val--free">бесплатно</span></div>
-        <div class="tar"><span class="tar__name">Стоянка на охраняемой территории автомашины</span><span class="tar__val tar__val--free">бесплатно</span></div>
+        <div class="tar"><span class="tar__name">Кросс-докинг</span><span class="tar__val">1 200 ₽ / паллет</span></div>
+        <div class="tar"><span class="tar__name">Выгрузка груза механизированная (монопаллеты)</span><span class="tar__val">250 ₽ / паллет</span></div>
+        <div class="tar"><span class="tar__name">Выгрузка груза механизированная (негабарит)*</span><span class="tar__val">200 ₽ / м³</span></div>
+        <div class="tar"><span class="tar__name">Выгрузка груза ручная (смешанные паллеты, навал) — короб до 30 кг</span><span class="tar__val">35 ₽</span></div>
+        <div class="tar"><span class="tar__name">Выгрузка груза ручная (смешанные паллеты, навал) — короб от 30 кг</span><span class="tar__val">50 ₽</span></div>
+        <div class="tar"><span class="tar__name">Выгрузка груза ручная (смешанные паллеты, навал) — короб от 50 кг</span><span class="tar__val">90 ₽</span></div>
+        <div class="tar"><span class="tar__name">Отгрузка груза механизированная (монопаллеты)</span><span class="tar__val">250 ₽ / паллет</span></div>
+        <div class="tar"><span class="tar__name">Отгрузка груза механизированная (негабарит)*</span><span class="tar__val">200 ₽ / м³</span></div>
+        <div class="tar"><span class="tar__name">Отгрузка груза ручная (смешанные паллеты, навал) — короб до 30 кг</span><span class="tar__val">35 ₽</span></div>
+        <div class="tar"><span class="tar__name">Отгрузка груза ручная (смешанные паллеты, навал) — короб от 30 кг</span><span class="tar__val">50 ₽</span></div>
+        <div class="tar"><span class="tar__name">Отгрузка груза ручная (смешанные паллеты, навал) — короб от 50 кг</span><span class="tar__val">90 ₽</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== СКЛАДСКАЯ ОБРАБОТКА ==================== -->
+  <section class="block" id="processing">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">03 — Складская обработка</span>
+        <h2 class="t-h3">Складская обработка</h2>
+      </div>
+      <div class="tar-list" data-reveal>
+        <div class="tar"><span class="tar__name">Приём груза</span><span class="tar__val">250 ₽ / м³</span></div>
+        <div class="tar"><span class="tar__name">Приём груза</span><span class="tar__val">25 ₽ / единица/упаковка</span></div>
+        <div class="tar"><span class="tar__name">Комплектация заказа</span><span class="tar__val">250 ₽ / м³</span></div>
+        <div class="tar"><span class="tar__name">Комплектация заказа</span><span class="tar__val">25 ₽ / единица/упаковка</span></div>
+        <div class="tar"><span class="tar__name">Упаковка стрейч-плёнкой</span><span class="tar__val">190 ₽ / м³</span></div>
+        <div class="tar"><span class="tar__name">Упаковка стрейч-плёнкой</span><span class="tar__val">400 ₽ / паллет</span></div>
+        <div class="tar"><span class="tar__name">Упаковка стрейч-плёнкой</span><span class="tar__val">50 ₽ / единица</span></div>
+        <div class="tar"><span class="tar__name">Предоставление европаллета</span><span class="tar__val">500 ₽ / шт.</span></div>
+        <div class="tar"><span class="tar__name">Предоставление упаковочного листа (картон)</span><span class="tar__val">300 ₽ / шт.</span></div>
+        <div class="tar"><span class="tar__name">Предоставление упаковочного листа (ДВП)</span><span class="tar__val">450 ₽ / шт.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ПРОЧИЕ УСЛУГИ ==================== -->
+  <section class="block block--alt" id="other">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">04 — Прочие услуги</span>
+        <h2 class="t-h3">Прочие услуги</h2>
+      </div>
+      <div class="tar-list" data-reveal>
+        <div class="tar"><span class="tar__name">Оформление складских документов</span><span class="tar__val">50 ₽ / пакет</span></div>
+        <div class="tar"><span class="tar__name">Предоставление доступа в программу «Мой Склад»</span><span class="tar__val">1 200 ₽ / месяц/пользователь</span></div>
+        <div class="tar"><span class="tar__name">Внеплановая инвентаризация</span><span class="tar__val">5 000 ₽ / шт.</span></div>
+      </div>
+      <div class="tar-notes" data-reveal>
+        <p><b>*</b> Max размер паллетоместа (единицы) 1,2×0,8×1,7 м.</p>
+        <p><b>**</b> Max размер паллетоместа (единицы) 1,2×1,2×1,7 м, 1,2×1,0×1,7 м.</p>
+        <p>Если размер паллетоместа превышает указанные размеры, расчёт производится за фактический объём из расчёта м³/сутки.</p>
+        <p><b>***</b> Расходные материалы оплачиваются дополнительно по согласованию.</p>
+        <p><b>****</b> НДС не начисляется в связи с применением упрощённой системы налогообложения, за исключением изменений в действующем законодательстве Российской Федерации. В случае изменения действующего законодательства Российской Федерации НДС начисляется дополнительно к тарифам.</p>
       </div>
 
       <!-- ==================== ЗАЯВКА ==================== -->
