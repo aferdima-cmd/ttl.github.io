@@ -143,48 +143,48 @@
       <div class="calc-wrap" data-reveal>
         <form class="calc" id="calc" novalidate>
           <div class="calc__row">
-            <label class="calc__label" for="calc-type">Тип хранения</label>
-            <select class="calc__select" id="calc-type" data-calc-rate>
-              <option value="700">Тёплый склад, +18 °C — 700 ₽/м³ в месяц</option>
-              <option value="1100">Холодильная камера, +2…+8 °C — 1 100 ₽/м³</option>
-              <option value="1500">Морозильная камера, до −24 °C — 1 500 ₽/м³</option>
-              <option value="350">Открытая площадка — 350 ₽/м³</option>
+            <span class="calc__label">Тип хранения</span>
+            <div class="calc__static">Тёплый склад, +18 °C</div>
+          </div>
+          <div class="calc__row">
+            <label class="calc__label" for="calc-unit">Единица измерения</label>
+            <select class="calc__select" id="calc-unit" data-calc-unit>
+              <option value="pallet">Паллета — 35 ₽/сутки</option>
+              <option value="m3">Кубометр (м³) — 35 ₽/сутки</option>
             </select>
           </div>
           <div class="calc__row">
-            <label class="calc__label" for="calc-volume">Объём груза</label>
+            <label class="calc__label" for="calc-qty" data-calc-qty-label>Количество, паллет</label>
             <div class="calc__range">
-              <input type="range" id="calc-volume" data-calc-volume min="1" max="50" step="1" value="5">
-              <output class="calc__val" data-calc-volume-out>5 м³</output>
+              <input type="range" id="calc-qty" data-calc-qty min="1" max="50" step="1" value="5">
+              <output class="calc__val" data-calc-qty-out>5 паллет</output>
             </div>
           </div>
           <div class="calc__row">
-            <label class="calc__label" for="calc-months">Срок хранения</label>
+            <label class="calc__label" for="calc-days">Срок хранения, дней</label>
             <div class="calc__range">
-              <input type="range" id="calc-months" data-calc-months min="1" max="24" step="1" value="3">
-              <output class="calc__val" data-calc-months-out>3 мес</output>
+              <input type="range" id="calc-days" data-calc-days min="1" max="365" step="1" value="30">
+              <output class="calc__val" data-calc-days-out>30 дн</output>
             </div>
           </div>
           <div class="calc__row">
             <span class="calc__label">Дополнительные услуги</span>
             <div class="calc__checks">
-              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="0.05"> Упаковка / переупаковка</label>
-              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="0.03"> Маркировка, стикеровка</label>
-              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="0.04"> Паллетирование</label>
-              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="0.03"> Пересчёт, инвентаризация</label>
-              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="0.05"> Отбраковка, предпродажная подготовка</label>
-              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="0.04"> Доставка конечному получателю</label>
+              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250"> Выгрузка — 250 ₽/место</label>
+              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250"> Погрузка — 250 ₽/место</label>
+              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250"> Приёмка — 250 ₽/м³</label>
+              <label class="calc__check"><input type="checkbox" data-calc-extra data-extra="250"> Комплектация — 250 ₽/м³</label>
             </div>
           </div>
         </form>
         <div class="calc__result">
           <span class="calc__tag">Предварительный расчёт</span>
-          <div class="calc__sum"><span>Цена в месяц</span><b data-calc-month>3 500 ₽</b></div>
-          <div class="calc__sum"><span>Скидка за срок</span><b data-calc-discount>0 %</b></div>
-          <div class="calc__sum calc__sum--big"><span>Итого за срок</span><b data-calc-total>10 500 ₽</b></div>
-          <p class="calc__note" data-calc-note>Оплатите от 6 месяцев сразу — и получите скидку до 15%</p>
+          <div class="calc__sum"><span>Хранение</span><b data-calc-storage>5 250 ₽</b></div>
+          <div class="calc__sum"><span>Доп. услуги</span><b data-calc-extras>0 ₽</b></div>
+          <div class="calc__sum calc__sum--big"><span>Итого</span><b data-calc-total>5 250 ₽</b></div>
+          <p class="calc__note" data-calc-note>35 ₽/сутки × 5 паллет × 30 дн</p>
           <a class="btn btn--brown" data-magnetic data-open-modal href="javascript:void(0)">Оставить заявку <span class="arrow">→</span></a>
-          <p class="calc__micro">Минимальный срок хранения — 1 месяц. Упаковочные материалы включены в стоимость.</p>
+          <p class="calc__micro">Минимальный срок хранения — 1 сутки. Расчёт предварительный.</p>
         </div>
       </div>
       <p class="calc__fine">Расчёт является предварительным и не является публичной офертой. Окончательная стоимость зависит от типа груза, особенностей хранения и количества складских операций. Оплата — только за фактически занимаемый объём, без переплаты «за воздух».</p>

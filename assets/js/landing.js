@@ -210,37 +210,40 @@
   (function () {
     var calc = document.getElementById('calc');
     if (!calc) return;
-    var volume = calc.querySelector('[data-calc-volume]');
-    var volumeOut = calc.querySelector('[data-calc-volume-out]');
-    var months = calc.querySelector('[data-calc-months]');
-    var monthsOut = calc.querySelector('[data-calc-months-out]');
-    var rate = calc.querySelector('[data-calc-rate]');
+    var qty = calc.querySelector('[data-calc-qty]');
+    var qtyOut = calc.querySelector('[data-calc-qty-out]');
+    var qtyLabel = calc.querySelector('[data-calc-qty-label]');
+    var days = calc.querySelector('[data-calc-days]');
+    var daysOut = calc.querySelector('[data-calc-days-out]');
+    var unit = calc.querySelector('[data-calc-unit]');
     var extras = $$('[data-calc-extra]', calc);
-    var outMonth = $('[data-calc-month]');
-    var outDiscount = $('[data-calc-discount]');
-    var outTotal = $('[data-calc-total]');
-    var outNote = $('[data-calc-note]');
+    var outStorage = calc.querySelector('[data-calc-storage]');
+    var outExtras = calc.querySelector('[data-calc-extras]');
+    var outTotal = calc.querySelector('[data-calc-total]');
+    var outNote = calc.querySelector('[data-calc-note]');
+    var RATE = 35;
 
     function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
+    function unitWord(u) { return u === 'pallet' ? 'паллет' : 'м³'; }
 
     function calculate() {
-      var v = parseFloat(volume.value);
-      var m = parseInt(months.value, 10);
-      var base = parseFloat(rate.value) * v;
-      var extraRate = 0;
-      extras.forEach(function (e) { if (e.checked) extraRate += parseFloat(e.getAttribute('data-extra')); });
-      var perMonth = base * (1 + extraRate);
-      var disc = m >= 18 ? 0.15 : m >= 12 ? 0.10 : m >= 6 ? 0.05 : 0;
-      var total = perMonth * m * (1 - disc);
-      volumeOut.textContent = String(v).replace('.', ',') + ' м³';
-      monthsOut.textContent = m + ' мес';
-      outMonth.textContent = fmt(perMonth) + ' ₽';
-      outDiscount.textContent = Math.round(disc * 100) + ' %';
-      outTotal.textContent = fmt(total) + ' ₽';
+      var v = parseFloat(qty.value);
+      var d = parseInt(days.value, 10);
+      var u = unit.value;
+      var extrasSum = 0;
+      extras.forEach(function (e) {
+        if (e.checked) extrasSum += parseFloat(e.getAttribute('data-extra')) * v;
+      });
+      var storage = RATE * v * d;
+      var total = storage + extrasSum;
+      qtyOut.textContent = String(v).replace('.', ',') + ' ' + unitWord(u);
+      if (qtyLabel) qtyLabel.textContent = u === 'pallet' ? 'Количество, паллет' : 'Объём груза, м³';
+      daysOut.textContent = d + ' дн';
+      if (outStorage) outStorage.textContent = fmt(storage) + ' ₽';
+      if (outExtras) outExtras.textContent = fmt(extrasSum) + ' ₽';
+      if (outTotal) outTotal.textContent = fmt(total) + ' ₽';
       if (outNote) {
-        outNote.textContent = disc > 0
-          ? 'Скидка ' + Math.round(disc * 100) + '% за предоплату от ' + (disc === 0.05 ? 6 : disc === 0.10 ? 12 : 18) + ' месяцев уже применена'
-          : 'Оплатите от 6 месяцев сразу — и получите скидку до 15%';
+        outNote.textContent = RATE + ' ₽/сутки × ' + String(v).replace('.', ',') + ' ' + unitWord(u) + ' × ' + d + ' дн' + (extrasSum > 0 ? ' + доп. услуги' : '');
       }
     }
 
