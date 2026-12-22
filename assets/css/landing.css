@@ -302,9 +302,12 @@ section.block:has(+ .free-section){padding-bottom:clamp(36px,5vw,70px)}
 .vs-title{font:800 clamp(21px,2.1vw,28px)/1.2 var(--f-display);letter-spacing:-.02em;text-transform:uppercase;text-align:center;margin:var(--s8) 0 var(--s5)}
 .vs{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--c-line);border-radius:var(--r-lg);overflow:hidden;background:var(--c-card)}
 .vs th,.vs td{padding:var(--s4) var(--s5);text-align:left;vertical-align:middle;border-top:1px solid var(--c-line)}
-.vs thead th{border-top:0;font:800 13px/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--c-text-mid);background:var(--c-bg-2)}
+.vs thead th{border-top:0;font:800 13px/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--c-text-mid);background:rgba(43,26,16,.09)}
 .vs thead .vs__ttl{background:var(--c-brown);color:#F2F1F0}
 .vs__param{font:700 16px/1.35 var(--f-body);width:30%}
+/* двухколоночные таблицы сравнения: равные колонки 50/50 */
+.vs--2{table-layout:fixed}
+.vs--2 th,.vs--2 td{width:50%}
 .vs__own{color:var(--c-text-mid);font-size:15px}
 .vs td.vs__ttl{font-weight:700;font-size:15px;color:var(--c-brown);background:rgba(255,122,26,.08)}
 .vs tbody tr:first-child td{border-top:0}
