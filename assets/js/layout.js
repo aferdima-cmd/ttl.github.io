@@ -135,7 +135,16 @@
 
   /* ---------- вставка блоков ---------- */
   document.body.insertAdjacentHTML('afterbegin', HEADER);
-  document.body.insertAdjacentHTML('beforeend', FOOTER + MODAL);
+  document.body.insertAdjacentHTML('beforeend', FOOTER + MODAL +
+    '<button class="to-top" id="to-top" type="button" aria-label="Наверх">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>' +
+    '</button>');
+  var toTop = document.getElementById('to-top');
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
 
   var header = document.getElementById('header');
   var burger = document.getElementById('burger');
@@ -151,6 +160,7 @@
   var scrolled = false;
   function onScroll() {
     var y = scrollY;
+    if (toTop) toTop.classList.toggle('is-on', y > 500);
     if (!scrolled && y > 40) {
       scrolled = true;
       header.classList.add('is-scrolled');
