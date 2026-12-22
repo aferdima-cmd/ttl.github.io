@@ -77,7 +77,7 @@
             '<img class="brand__logo" src="' + url('img/123-1-1.png') + '" alt="Логотип ТюменьТрансЛогистик" width="219" height="215">' +
             '<span class="brand__name">ТюменьТрансЛогистик</span>' +
           '</a>' +
-          '<p class="header__slogan">Единственный логистический<br>оператор в Тюмени</p>' +
+          '<p class="header__slogan">Логистический оператор<br>полного цикла в Тюмени</p>' +
           CONTACTS +
         '</div>' +
       '</div>' +
@@ -98,7 +98,7 @@
             '<img class="brand__logo" src="' + url('img/123-1-1.png') + '" alt="" width="219" height="215">' +
             '<span class="brand__name">ТюменьТрансЛогистик</span>' +
           '</a>' +
-          '<p class="footer__slogan">Единственный логистический<br>оператор в Тюмени</p>' +
+          '<p class="footer__slogan">Логистический оператор<br>полного цикла в Тюмени</p>' +
           CONTACTS +
         '</div>' +
       '</div>' +
