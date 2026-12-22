@@ -35,6 +35,12 @@
   .price-grid--3{grid-template-columns:repeat(3,1fr)}
   .tar-notes{margin-top:var(--s5);padding:var(--s5) clamp(22px,3vw,40px);border-radius:var(--r-md);background:var(--c-bg-2);border:1px solid var(--c-line);font-size:13px;line-height:1.65;color:var(--c-text-mid);display:grid;gap:var(--s2)}
   .tar-notes b{color:var(--c-brown)}
+  /* кликабельные сноски */
+  .ref{display:inline-block;margin-left:3px;font-weight:800;color:var(--c-accent);text-decoration:none;cursor:pointer;transition:color var(--d-fast)}
+  .ref:hover{color:var(--c-brown);text-decoration:underline}
+  .ref__back{margin-left:8px;font-weight:800;color:var(--c-accent);text-decoration:none}
+  .ref__back:hover{color:var(--c-brown)}
+  .tar-notes p:target{background:rgba(255,122,26,.12);border-radius:var(--r-sm);box-shadow:0 0 0 6px rgba(255,122,26,.12);transition:background .3s}
   .price-card{position:relative;padding:clamp(24px,3vw,40px);border-radius:var(--r-lg);background:var(--c-card);border:1px solid var(--c-line);box-shadow:var(--sh-1);overflow:hidden;transition:transform var(--d-base) var(--ease-out),box-shadow var(--d-base),border-color var(--d-base)}
   .price-card:hover{transform:translateY(-6px);box-shadow:var(--sh-2);border-color:rgba(255,122,26,.55)}
   .price-card h3{font-size:clamp(16px,1.5vw,19px);text-transform:uppercase;letter-spacing:-.01em;color:var(--c-text-mid);margin-bottom:var(--s5)}
@@ -90,12 +96,12 @@
         <article class="price-card" data-reveal style="--i:1">
           <span class="tag">теплый склад</span>
           <h3>Хранение груза (теплый склад)</h3>
-          <div class="price">от 35 ₽<small>паллето/место/сутки*</small></div>
+          <div class="price">от 35 ₽<small>паллето/место/сутки<a class="ref" href="#note-star" aria-label="Сноска *">*</a></small></div>
         </article>
         <article class="price-card" data-reveal style="--i:2">
           <span class="tag">теплый склад</span>
           <h3>Хранение груза (теплый склад)</h3>
-          <div class="price">от 50 ₽<small>паллето/место/сутки**</small></div>
+          <div class="price">от 50 ₽<small>паллето/место/сутки<a class="ref" href="#note-star2" aria-label="Сноска **">**</a></small></div>
         </article>
       </div>
     </div>
@@ -177,12 +183,12 @@
       <div class="tar-list" data-reveal>
         <div class="tar"><span class="tar__name">Кросс-докинг</span><span class="tar__val">от 1 200 ₽ / паллет</span></div>
         <div class="tar"><span class="tar__name">Выгрузка груза механизированная (монопаллеты)</span><span class="tar__val">от 250 ₽ / паллет</span></div>
-        <div class="tar"><span class="tar__name">Выгрузка груза механизированная (негабарит)*</span><span class="tar__val">от 200 ₽ / м³</span></div>
+        <div class="tar"><span class="tar__name">Выгрузка груза механизированная (негабарит)<a class="ref" href="#note-star" aria-label="Сноска *">*</a></span><span class="tar__val">от 200 ₽ / м³</span></div>
         <div class="tar"><span class="tar__name">Выгрузка груза ручная (смешанные паллеты, навал) — короб до 30 кг</span><span class="tar__val">от 35 ₽</span></div>
         <div class="tar"><span class="tar__name">Выгрузка груза ручная (смешанные паллеты, навал) — короб от 30 кг</span><span class="tar__val">от 50 ₽</span></div>
         <div class="tar"><span class="tar__name">Выгрузка груза ручная (смешанные паллеты, навал) — короб от 50 кг</span><span class="tar__val">от 90 ₽</span></div>
         <div class="tar"><span class="tar__name">Отгрузка груза механизированная (монопаллеты)</span><span class="tar__val">от 250 ₽ / паллет</span></div>
-        <div class="tar"><span class="tar__name">Отгрузка груза механизированная (негабарит)*</span><span class="tar__val">от 200 ₽ / м³</span></div>
+        <div class="tar"><span class="tar__name">Отгрузка груза механизированная (негабарит)<a class="ref" href="#note-star" aria-label="Сноска *">*</a></span><span class="tar__val">от 200 ₽ / м³</span></div>
         <div class="tar"><span class="tar__name">Отгрузка груза ручная (смешанные паллеты, навал) — короб до 30 кг</span><span class="tar__val">от 35 ₽</span></div>
         <div class="tar"><span class="tar__name">Отгрузка груза ручная (смешанные паллеты, навал) — короб от 30 кг</span><span class="tar__val">от 50 ₽</span></div>
         <div class="tar"><span class="tar__name">Отгрузка груза ручная (смешанные паллеты, навал) — короб от 50 кг</span><span class="tar__val">от 90 ₽</span></div>
@@ -226,11 +232,11 @@
       </div>
       <div class="tar-notes" data-reveal>
         <p><b>Информация на странице не является публичной офертой.</b> Цены указаны справочно — «от», окончательная стоимость определяется индивидуально и фиксируется в договоре.</p>
-        <p><b>*</b> Max размер паллетоместа (единицы) 1,2×0,8×1,7 м.</p>
-        <p><b>**</b> Max размер паллетоместа (единицы) 1,2×1,2×1,7 м, 1,2×1,0×1,7 м.</p>
+        <p id="note-star"><b>*</b> Max размер паллетоместа (единицы) 1,2×0,8×1,7 м. <a class="ref__back" href="#storage" aria-label="Наверх к тарифам">↑</a></p>
+        <p id="note-star2"><b>**</b> Max размер паллетоместа (единицы) 1,2×1,2×1,7 м, 1,2×1,0×1,7 м. <a class="ref__back" href="#storage" aria-label="Наверх к тарифам">↑</a></p>
         <p>Если размер паллетоместа превышает указанные размеры, расчёт производится за фактический объём из расчёта м³/сутки.</p>
-        <p><b>***</b> Расходные материалы оплачиваются дополнительно по согласованию.</p>
-        <p><b>****</b> НДС не начисляется в связи с применением упрощённой системы налогообложения, за исключением изменений в действующем законодательстве Российской Федерации. В случае изменения действующего законодательства Российской Федерации НДС начисляется дополнительно к тарифам.</p>
+        <p id="note-star3"><b>***</b> Расходные материалы оплачиваются дополнительно по согласованию.</p>
+        <p id="note-star4"><b>****</b> НДС не начисляется в связи с применением упрощённой системы налогообложения, за исключением изменений в действующем законодательстве Российской Федерации. В случае изменения действующего законодательства Российской Федерации НДС начисляется дополнительно к тарифам.</p>
       </div>
 
       <!-- ==================== ЗАЯВКА ==================== -->
