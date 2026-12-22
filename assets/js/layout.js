@@ -50,7 +50,7 @@
           '<ul class="nav__sub" id="nav-sub-1">' +
             '<li><a href="' + url('kross-dokking-i-kratkosrochnoe-hranenie/') + '">Кросс-докинг и краткосрочное хранение</a></li>' +
             '<li><a href="' + url('palletnoe-stellazhnoe-hranenie/') + '">Паллетное и стеллажное хранение</a></li>' +
-            '<li><a href="' + url('yacheistoe-hranenie-shtuchnyh-gruzov/') + '">Ячеистое хранение штучных грузов</a></li>' +
+            '<li><a href="' + url('yacheistoe-hranenie-shtuchnyh-gruzov/') + '">Ячеичное хранение штучных грузов</a></li>' +
             '<li><a href="' + url('napolnoe-hranenie-negabaritnyh-gruzov/') + '">Напольное хранение негабаритных грузов</a></li>' +
           '</ul>' +
         '</li>' +
