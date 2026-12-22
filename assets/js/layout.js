@@ -265,16 +265,33 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  /* ---------- форма (демо: без бэкенда) ---------- */
+  /* ---------- форма заявки → send.php (почта kramskaya@ttl72.ru) ---------- */
+  var SEND_URL = url('send.php');
+  function sendLead(payload, done) {
+    fetch(SEND_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      done(!!(d && d.ok));
+    }).catch(function () { done(false); });
+  }
   modalForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = document.getElementById('m-name');
     var phone = document.getElementById('m-phone');
+    var msg = document.getElementById('m-msg');
     var okName = name.value.trim().length >= 2;
     var okPhone = phone.value.replace(/\D/g, '').length >= 10;
     name.parentElement.classList.toggle('is-bad', !okName);
     phone.parentElement.classList.toggle('is-bad', !okPhone);
-    if (okName && okPhone) modalForm.classList.add('is-sent');
+    if (!(okName && okPhone)) return;
+    var btn = modalForm.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    sendLead({ name: name.value.trim(), phone: phone.value.trim(), msg: msg ? msg.value.trim() : '', page: location.href }, function (ok) {
+      if (btn) btn.disabled = false;
+      if (ok) modalForm.classList.add('is-sent');
+    });
   });
   [].slice.call(modalForm.querySelectorAll('.field input')).forEach(function (i) {
     i.addEventListener('input', function () { i.parentElement.classList.remove('is-bad'); });

@@ -124,7 +124,7 @@
 
   /* ---------- преимущества (bento-сетка, статичная — без JS) ---------- */
 
-  /* ---------- форма секции контактов (демо: без бэкенда) ---------- */
+  /* ---------- форма секции контактов → send.php ---------- */
   var form = $('#form');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -137,7 +137,21 @@
       var agree = $('#f-agree');
       var okAgree = !agree || agree.checked;
       if (agree) agree.closest('.consent').classList.toggle('is-bad', !okAgree);
-      if (okName && okPhone && okAgree) form.classList.add('is-sent');
+      if (!(okName && okPhone && okAgree)) return;
+      var obj = $('#f-obj'), term = $('#f-term');
+      var msg = [];
+      if (obj && obj.value.trim()) msg.push('Объект хранения: ' + obj.value.trim());
+      if (term && term.value.trim()) msg.push('Срок хранения: ' + term.value.trim());
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      fetch(new URL('../send.php', location.href).href, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name.value.trim(), phone: phone.value.trim(), msg: msg.join('; '), page: location.href })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (btn) btn.disabled = false;
+        if (d && d.ok) form.classList.add('is-sent');
+      }).catch(function () { if (btn) btn.disabled = false; });
     });
     $$('.field input', form).forEach(function (i) {
       i.addEventListener('input', function () { i.parentElement.classList.remove('is-bad'); });
