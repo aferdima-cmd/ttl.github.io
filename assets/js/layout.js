@@ -24,7 +24,6 @@
     tg: '<svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>'
   };
 
-  /* TODO: заменить href на реальные ссылки MAX и Telegram */
   var CONTACTS =
     '<div class="hcontacts">' +
       '<div class="hcontact">' +
@@ -32,8 +31,8 @@
         '<a href="tel:+79129239077"><span class="ico">' + ICONS.mobile + '</span>+7 912 923-90-77</a>' +
       '</div>' +
       '<div class="hcontact">' +
-        '<a href="https://max.ru/" target="_blank" rel="noopener"><span class="ico">' + ICONS.max + '</span>Написать в MAX</a>' +
-        '<a href="https://t.me/" target="_blank" rel="noopener"><span class="ico">' + ICONS.tg + '</span>Написать в Telegram</a>' +
+        '<a href="https://max.ru/u/f9LHodD0cOJQfAdYxCPyA54mVpRhJhYV9e9fJdFQMvy0RmYqehZQTitGyUc" target="_blank" rel="noopener"><span class="ico">' + ICONS.max + '</span>Написать в MAX</a>' +
+        '<a href="https://t.me/+79222608019" target="_blank" rel="noopener"><span class="ico">' + ICONS.tg + '</span>Написать в Telegram</a>' +
       '</div>' +
       '<div class="hcontact hcontact--right">' +
         '<a href="mailto:ttl@ttl72.ru"><span class="ico">' + ICONS.mail + '</span>ttl@ttl72.ru</a>' +
